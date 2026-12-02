@@ -15,22 +15,27 @@ const posts = (await getCollection('blog'))
       </h1>
       <ul class="list-none text-left">
         {
-          posts.map((post) => (
-            <li class="mb-2">
-              <a
-                class="text-xl font-extrabold text-gray-800 hover:underline underline-offset-7 decoration-wavy decoration-green-500 dark:decoration-green-400 dark:text-white"
-                href={`/blog/${post.id}/`}
-              >
-                {post.data.title}
-	              </a>
-	              {post.data.description !== '' && (
-	                <span class="text-lg text-gray-800 dark:text-white">
-	                  : {post.data.description}
-	                </span>
-	              )}
-	            </li>
-	          ))
-	        }
+          posts.map((post) => {
+            const isExternal = Boolean(post.data.externalUrl)
+            return (
+              <li class="mb-2">
+                <a
+                  class="text-xl font-extrabold text-gray-800 hover:underline underline-offset-7 decoration-wavy decoration-green-500 dark:decoration-green-400 dark:text-white"
+                  href={post.data.externalUrl ?? `/blog/${post.id}/`}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                >
+                  {post.data.title}
+                </a>
+                {post.data.description !== '' && (
+                  <span class="text-lg text-gray-800 dark:text-white">
+                    : {post.data.description}
+                  </span>
+                )}
+              </li>
+            )
+          })
+        }
       </ul>
     </div>
   </div>
