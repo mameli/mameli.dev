@@ -1,0 +1,217 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+
+import takkuIcon from '../assets/apps/takku-icon.png'
+import takkuPreview from '../assets/apps/takku-preview.png'
+import notekiIcon from '../assets/apps/noteki-icon.png'
+import notekiPreview from '../assets/apps/noteki-preview.webp'
+import dimmelaIcon from '../assets/apps/dimmela-icon.png'
+import dimmelaPreview from '../assets/apps/dimmela-preview.png'
+import sottovoceIcon from '../assets/apps/sottovoce-icon.png'
+
+interface AppEntry {
+  name: string
+  tagline: string
+  description: string
+  website?: string
+  websiteLabel?: string
+  github: string
+  icon: ImageMetadata
+  preview?: ImageMetadata
+  previewAlt?: string
+}
+
+const apps: AppEntry[] = [
+  {
+    name: 'Takku',
+    tagline: 'Local meeting recorder and notes for Obsidian',
+    description:
+      'A macOS menu bar app that records meetings, transcribes them locally with Whisper or Parakeet, and writes clean Markdown transcripts and summaries straight into your vault.',
+    website: 'https://takku.app',
+    websiteLabel: 'takku.app',
+    github: 'https://github.com/mameli/Takku',
+    icon: takkuIcon,
+    preview: takkuPreview,
+    previewAlt: 'Diagram showing how Takku records audio locally on macOS and saves Markdown meeting notes',
+  },
+  {
+    name: 'Noteki',
+    tagline: 'Light native editor for Obsidian Markdown vaults',
+    description:
+      'Built with Rust and GPUI for speed. Read and write your Markdown vault with live preview, wikilinks, backlinks, and tags—native on macOS, with Linux and Windows on the way.',
+    website: 'https://noteki.app',
+    websiteLabel: 'noteki.app',
+    github: 'https://github.com/mameli/Noteki',
+    icon: notekiIcon,
+    preview: notekiPreview,
+    previewAlt: 'Noteki dark mode interface showing a Markdown note, folder sidebar, and backlinks panel',
+  },
+  {
+    name: 'Dimmela',
+    tagline: 'On-device macOS menu bar dictation',
+    description:
+      'Hold fn+Space anywhere on your Mac to dictate. Parakeet transcribes on device, with optional LLM rewriting powered by your own prompts and skills.',
+    website: 'https://dimmela.app',
+    websiteLabel: 'dimmela.app',
+    github: 'https://github.com/mameli/Dimmela',
+    icon: dimmelaIcon,
+    preview: dimmelaPreview,
+    previewAlt: 'Dimmela banner reading Just say it. Dictation for your Mac. On-device, light, yours.',
+  },
+  {
+    name: 'Sottovoce',
+    tagline: 'Local video-to-subtitles app, CLI, and MCP server',
+    description:
+      'Turns speech in video or audio files into clean SRT and VTT subtitles ready for DaVinci Resolve or CapCut. Everything runs locally on Apple Silicon, from the app, terminal, or an AI agent.',
+    github: 'https://github.com/mameli/Sottovoce',
+    icon: sottovoceIcon,
+  },
+]
+---
+
+<Layout title="Apps">
+  <div class="py-14 sm:py-16 px-4">
+    <header class="mb-12">
+      <p class="text-2xl text-gray-800 dark:text-white font-bold mb-2">
+        <a href="/">Mameli.Dev</a>
+      </p>
+      <h1 class="text-4xl text-gray-800 dark:text-white font-bold tracking-tight mb-3">
+        Apps
+      </h1>
+      <p class="text-xl text-gray-800/85 dark:text-neutral-300 max-w-2xl leading-relaxed">
+        Small, local-first macOS apps I build and use every day.
+      </p>
+    </header>
+
+    <div class="divide-y divide-green-900/15 dark:divide-green-200/15">
+      {
+        apps.map((app, index) => {
+          const primaryUrl = app.website ?? app.github
+          const isFirst = index === 0
+          return (
+            <article class="py-10 first:pt-0 last:pb-0">
+              <div class="flex items-start gap-4 sm:gap-5 mb-4">
+                <a
+                  href={primaryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="shrink-0 block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700 dark:focus-visible:outline-green-300 rounded-2xl"
+                >
+                  <Image
+                    src={app.icon}
+                    alt={`${app.name} app icon`}
+                    width={112}
+                    height={112}
+                    format="webp"
+                    loading={isFirst ? 'eager' : 'lazy'}
+                    class="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-sm"
+                  />
+                </a>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white">
+                      <a
+                        href={primaryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hover:underline underline-offset-7 decoration-wavy decoration-green-600 dark:decoration-green-400"
+                      >
+                        {app.name}
+                      </a>
+                    </h2>
+                    <div class="flex items-center gap-4 text-lg">
+                      {app.website && (
+                        <a
+                          href={app.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="font-extrabold text-green-800 dark:text-green-200 hover:underline underline-offset-7 decoration-wavy decoration-green-600"
+                        >
+                          {app.websiteLabel ?? app.website}
+                        </a>
+                      )}
+                      <a
+                        href={app.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-extrabold text-green-800 dark:text-green-200 hover:underline underline-offset-7 decoration-wavy decoration-green-600"
+                      >
+                        GitHub
+                      </a>
+                    </div>
+                  </div>
+                  <p class="text-lg text-gray-800/75 dark:text-neutral-400 mt-0.5">
+                    {app.tagline}
+                  </p>
+                </div>
+              </div>
+
+              <p class="text-xl text-gray-800 dark:text-neutral-200 leading-relaxed mb-6 max-w-2xl">
+                {app.description}
+              </p>
+
+              {app.preview ? (
+                <a
+                  href={primaryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block article-illustration my-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700 dark:focus-visible:outline-green-300"
+                >
+                  <Image
+                    src={app.preview}
+                    alt={app.previewAlt ?? `${app.name} preview`}
+                    width={1200}
+                    format="webp"
+                    loading={isFirst ? 'eager' : 'lazy'}
+                    fetchpriority={isFirst ? 'high' : undefined}
+                    class="w-full h-auto block"
+                  />
+                </a>
+              ) : (
+                <div class="article-terminal my-0" aria-label="Sottovoce CLI example">
+                  <div class="article-terminal__bar" aria-hidden="true">
+                    <span class="article-terminal__dot article-terminal__dot--red" />
+                    <span class="article-terminal__dot article-terminal__dot--yellow" />
+                    <span class="article-terminal__dot article-terminal__dot--green" />
+                    <span class="article-terminal__title">sottovoce — cli &amp; mcp</span>
+                  </div>
+                  <pre><code><span class="article-terminal__user">$</span> sottovoce interview.mov
+<span class="article-terminal__model">/Users/mameli/Movies/interview.srt</span>
+
+<span class="article-terminal__user">$</span> sottovoce reel.mp4 --style short --words 2
+<span class="article-terminal__model">/Users/mameli/Movies/reel.srt</span>
+
+<span class="article-terminal__user">$</span> sottovoce mcp
+<span class="article-terminal__tool">stdio MCP server ready (create_subtitles, subtitles_status)</span></code></pre>
+                </div>
+              )}
+            </article>
+          )
+        })
+      }
+    </div>
+
+    <footer class="mt-14 pt-6 border-t border-green-900/15 dark:border-green-200/15 flex flex-wrap gap-6 text-xl text-gray-800 dark:text-white">
+      <a
+        href="/"
+        class="font-extrabold text-green-800 dark:text-green-200 hover:underline underline-offset-7 decoration-wavy decoration-green-600"
+      >
+        Home
+      </a>
+      <a
+        href="/blog"
+        class="font-extrabold text-green-800 dark:text-green-200 hover:underline underline-offset-7 decoration-wavy decoration-green-600"
+      >
+        Blog
+      </a>
+      <a
+        href="/connect"
+        class="font-extrabold text-green-800 dark:text-green-200 hover:underline underline-offset-7 decoration-wavy decoration-green-600"
+      >
+        Connect
+      </a>
+    </footer>
+  </div>
+</Layout>
