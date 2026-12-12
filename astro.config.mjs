@@ -13,6 +13,12 @@ import { SITE } from "./src/consts.ts";
 // https://astro.build/config
 export default defineConfig({
     site: SITE,
+    redirects: {
+        '/megacooking': {
+            status: 302,
+            destination: 'https://github.com/mameli/skills/blob/main/skills/megacooking/SKILL.md',
+        },
+    },
     compressHTML: false,
     build: {
         inlineStylesheets: 'always',
@@ -52,6 +58,7 @@ export default defineConfig({
         },
         workbox: {
             navigateFallback: '/',
+            navigateFallbackDenylist: [/^\/megacooking\/?$/],
             globPatterns: ['**/*.{css,js,html,svg,png,ico,txt}'],
         },
         devOptions: {

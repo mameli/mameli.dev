@@ -54,6 +54,18 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/megacooking",
+      "destination": "https://github.com/mameli/skills/blob/main/skills/megacooking/SKILL.md",
+      "statusCode": 302
+    },
+    {
+      "source": "/megacooking/",
+      "destination": "https://github.com/mameli/skills/blob/main/skills/megacooking/SKILL.md",
+      "statusCode": 302
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
