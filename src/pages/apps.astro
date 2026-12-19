@@ -41,7 +41,7 @@ const apps: AppEntry[] = [
     name: 'Takku',
     tagline: 'Local meeting recorder and notes for Obsidian',
     description:
-      'A macOS menu bar app that records meetings, transcribes them locally with Whisper or Parakeet, and writes clean Markdown transcripts and summaries straight into your vault.',
+      'A macOS menu bar app that records meetings, transcribes them locally with Whisper or Parakeet, and writes Markdown transcripts and summaries straight into your vault.',
     website: 'https://takku.app',
     websiteLabel: 'takku.app',
     github: 'https://github.com/mameli/Takku',
@@ -53,7 +53,7 @@ const apps: AppEntry[] = [
     name: 'Noteki',
     tagline: 'Light native editor for Obsidian Markdown vaults',
     description:
-      'Built with Rust and GPUI for speed. Read and write your Markdown vault with live preview, wikilinks, backlinks, and tags—native on macOS, with Linux and Windows on the way.',
+      'Built with Rust and GPUI for speed. Read and write your Markdown vault with live preview, wikilinks, backlinks, and tags. Native on macOS, with Linux and Windows on the way.',
     website: 'https://noteki.app',
     websiteLabel: 'noteki.app',
     github: 'https://github.com/mameli/Noteki',
@@ -65,7 +65,7 @@ const apps: AppEntry[] = [
     name: 'Dimmela',
     tagline: 'On-device macOS menu bar dictation',
     description:
-      'Hold fn+Space anywhere on your Mac to dictate. Parakeet transcribes on device, with optional LLM rewriting powered by your own prompts and skills.',
+      'Hold fn+Space anywhere on your Mac to dictate. Parakeet transcribes on device, with optional LLM rewriting using your own prompts and skills.',
     website: 'https://dimmela.app',
     websiteLabel: 'dimmela.app',
     github: 'https://github.com/mameli/Dimmela',
@@ -77,7 +77,7 @@ const apps: AppEntry[] = [
     name: 'Sottovoce',
     tagline: 'Local video-to-subtitles app, CLI, and MCP server',
     description:
-      'Turns speech in video or audio files into clean SRT and VTT subtitles ready for DaVinci Resolve or CapCut. Everything runs locally on Apple Silicon, from the app, terminal, or an AI agent.',
+      'Turns speech in video or audio files into SRT and VTT subtitles for DaVinci Resolve or CapCut. Everything runs locally on Apple Silicon, from the app, terminal, or an AI agent.',
     github: 'https://github.com/mameli/Sottovoce',
     icon: sottovoceIcon,
     terminal: {
@@ -106,7 +106,7 @@ const apps: AppEntry[] = [
     name: 'mu-harness',
     tagline: 'curl for LLMs and a hermetic micro-agent in Rust',
     description:
-      'A single 3.6 MB Rust binary with under 10 ms startup, built for shell pipelines, structured JSON extraction, and local host apps like Takku and Dimmela—plus a minimal bash + view_image loop for quick terminal tasks.',
+      'A single 3.6 MB Rust binary that starts in under 10 ms. Built for shell pipelines, structured JSON extraction, and local host apps like Takku and Dimmela, with a minimal bash + view_image loop for quick terminal tasks.',
     website: 'https://mameli.github.io/mu-harness/',
     websiteLabel: 'mameli.github.io/mu-harness',
     github: 'https://github.com/mameli/mu-harness',
@@ -123,7 +123,7 @@ const apps: AppEntry[] = [
         },
         {
           command: 'cat transcript.txt | mu --pipe -p "Clean up punctuation"',
-          output: 'Clean text straight to stdout — zero disk writes.',
+          output: 'Punctuated text written to stdout, with no disk writes.',
           outputKind: 'model',
         },
         {
