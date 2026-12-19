@@ -10,6 +10,13 @@ import notekiPreview from '../assets/apps/noteki-preview.webp'
 import dimmelaIcon from '../assets/apps/dimmela-icon.png'
 import dimmelaPreview from '../assets/apps/dimmela-preview.png'
 import sottovoceIcon from '../assets/apps/sottovoce-icon.png'
+import muHarnessIcon from '../assets/apps/mu-harness-icon.png'
+
+interface TerminalCommand {
+  command: string
+  output: string
+  outputKind?: 'model' | 'tool'
+}
 
 interface AppEntry {
   name: string
@@ -19,8 +26,14 @@ interface AppEntry {
   websiteLabel?: string
   github: string
   icon: ImageMetadata
+  iconClass?: string
   preview?: ImageMetadata
   previewAlt?: string
+  terminal?: {
+    ariaLabel: string
+    title: string
+    commands: TerminalCommand[]
+  }
 }
 
 const apps: AppEntry[] = [
@@ -67,6 +80,59 @@ const apps: AppEntry[] = [
       'Turns speech in video or audio files into clean SRT and VTT subtitles ready for DaVinci Resolve or CapCut. Everything runs locally on Apple Silicon, from the app, terminal, or an AI agent.',
     github: 'https://github.com/mameli/Sottovoce',
     icon: sottovoceIcon,
+    terminal: {
+      ariaLabel: 'Sottovoce CLI example',
+      title: 'sottovoce — cli & mcp',
+      commands: [
+        {
+          command: 'sottovoce interview.mov',
+          output: '/Users/mameli/Movies/interview.srt',
+          outputKind: 'model',
+        },
+        {
+          command: 'sottovoce reel.mp4 --style short --words 2',
+          output: '/Users/mameli/Movies/reel.srt',
+          outputKind: 'model',
+        },
+        {
+          command: 'sottovoce mcp',
+          output: 'stdio MCP server ready (create_subtitles, subtitles_status)',
+          outputKind: 'tool',
+        },
+      ],
+    },
+  },
+  {
+    name: 'mu-harness',
+    tagline: 'curl for LLMs and a hermetic micro-agent in Rust',
+    description:
+      'A single 3.6 MB Rust binary with under 10 ms startup, built for shell pipelines, structured JSON extraction, and local host apps like Takku and Dimmela—plus a minimal bash + view_image loop for quick terminal tasks.',
+    website: 'https://mameli.github.io/mu-harness/',
+    websiteLabel: 'mameli.github.io/mu-harness',
+    github: 'https://github.com/mameli/mu-harness',
+    icon: muHarnessIcon,
+    iconClass: 'rounded-2xl ring-1 ring-black/10 dark:ring-white/15',
+    terminal: {
+      ariaLabel: 'mu-harness CLI example',
+      title: 'mu — cli & hermetic pipe',
+      commands: [
+        {
+          command: 'brew install mameli/mu/mu',
+          output: 'Installed mu (3.6 MB binary, <10 ms startup)',
+          outputKind: 'model',
+        },
+        {
+          command: 'cat transcript.txt | mu --pipe -p "Clean up punctuation"',
+          output: 'Clean text straight to stdout — zero disk writes.',
+          outputKind: 'model',
+        },
+        {
+          command: 'mu -p "Inspect @src/main.rs" --max-turns 5 --sandbox read-only',
+          output: 'bash + view_image agent loop (read-only sandbox)',
+          outputKind: 'tool',
+        },
+      ],
+    },
   },
 ]
 ---
@@ -81,7 +147,7 @@ const apps: AppEntry[] = [
         Apps
       </h1>
       <p class="text-xl text-gray-800/85 dark:text-neutral-300 max-w-2xl leading-relaxed">
-        Small, local-first macOS apps I build and use every day.
+        Small, local-first apps and tools I build and use every day.
       </p>
     </header>
 
@@ -106,7 +172,7 @@ const apps: AppEntry[] = [
                     height={112}
                     format="webp"
                     loading={isFirst ? 'eager' : 'lazy'}
-                    class="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-sm"
+                    class:list={['w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-sm', app.iconClass]}
                   />
                 </a>
                 <div class="min-w-0 flex-1">
@@ -169,24 +235,19 @@ const apps: AppEntry[] = [
                     class="w-full h-auto block"
                   />
                 </a>
-              ) : (
-                <div class="article-terminal my-0" aria-label="Sottovoce CLI example">
+              ) : app.terminal ? (
+                <div class="article-terminal my-0" aria-label={app.terminal.ariaLabel}>
                   <div class="article-terminal__bar" aria-hidden="true">
                     <span class="article-terminal__dot article-terminal__dot--red" />
                     <span class="article-terminal__dot article-terminal__dot--yellow" />
                     <span class="article-terminal__dot article-terminal__dot--green" />
-                    <span class="article-terminal__title">sottovoce — cli &amp; mcp</span>
+                    <span class="article-terminal__title">{app.terminal.title}</span>
                   </div>
-                  <pre><code><span class="article-terminal__user">$</span> sottovoce interview.mov
-<span class="article-terminal__model">/Users/mameli/Movies/interview.srt</span>
-
-<span class="article-terminal__user">$</span> sottovoce reel.mp4 --style short --words 2
-<span class="article-terminal__model">/Users/mameli/Movies/reel.srt</span>
-
-<span class="article-terminal__user">$</span> sottovoce mcp
-<span class="article-terminal__tool">stdio MCP server ready (create_subtitles, subtitles_status)</span></code></pre>
+                  <pre><code>{app.terminal.commands.map((item, i) => (
+                    <Fragment>{i > 0 ? '\n\n' : ''}<span class="article-terminal__user">$</span> {item.command}{'\n'}<span class={item.outputKind === 'tool' ? 'article-terminal__tool' : 'article-terminal__model'}>{item.output}</span></Fragment>
+                  ))}</code></pre>
                 </div>
-              )}
+              ) : null}
             </article>
           )
         })
