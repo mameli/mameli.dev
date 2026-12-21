@@ -104,9 +104,9 @@ const apps: AppEntry[] = [
   },
   {
     name: 'mu-harness',
-    tagline: 'curl for LLMs and a hermetic micro-agent in Rust',
+    tagline: 'curl for your AI subscriptions and providers',
     description:
-      'A single 3.6 MB Rust binary that starts in under 10 ms. Built for shell pipelines, structured JSON extraction, and local host apps like Takku and Dimmela, with a minimal bash + view_image loop for quick terminal tasks.',
+      'A single 3.7 MB Rust binary that starts in ~11 ms with no daemon. Call Codex, Copilot, OpenRouter, coding plans (zai, minimax, kimi), or custom OpenAI- and Anthropic-compatible endpoints from shell pipes, local apps like Takku and Dimmela, or an optional ACP server.',
     website: 'https://mameli.github.io/mu-harness/',
     websiteLabel: 'mameli.github.io/mu-harness',
     github: 'https://github.com/mameli/mu-harness',
@@ -114,11 +114,11 @@ const apps: AppEntry[] = [
     iconClass: 'rounded-2xl ring-1 ring-black/10 dark:ring-white/15',
     terminal: {
       ariaLabel: 'mu-harness CLI example',
-      title: 'mu — cli & hermetic pipe',
+      title: 'mu — cli, pipe & acp',
       commands: [
         {
           command: 'brew install mameli/mu/mu',
-          output: 'Installed mu (3.6 MB binary, <10 ms startup)',
+          output: 'Installed mu (3.7 MB binary, ~11 ms startup)',
           outputKind: 'model',
         },
         {
@@ -127,8 +127,13 @@ const apps: AppEntry[] = [
           outputKind: 'model',
         },
         {
-          command: 'mu -p "Inspect @src/main.rs" --max-turns 5 --sandbox read-only',
-          output: 'bash + view_image agent loop (read-only sandbox)',
+          command: 'mu --pipe -p "Summarize" --image shot.png --max-tokens 512',
+          output: 'Image attachments and token guardrails in pipe mode.',
+          outputKind: 'model',
+        },
+        {
+          command: 'mu acp --sandbox workspace',
+          output: 'JSON-RPC 2.0 ACP server over stdio (workspace sandbox)',
           outputKind: 'tool',
         },
       ],
